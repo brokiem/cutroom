@@ -4,7 +4,6 @@ import {
   getAuth,
   GoogleAuthProvider,
   onAuthStateChanged,
-  signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
   type User,
@@ -39,8 +38,6 @@ export const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 
-export const googleAuthEnabled = import.meta.env.VITE_ENABLE_GOOGLE_AUTH !== 'false';
-
 const useEmulators = import.meta.env.VITE_USE_FIREBASE_EMULATORS === 'true';
 const EMULATOR_FLAG = '__cutroomEmulatorsConnected__';
 
@@ -65,18 +62,6 @@ async function assertCurator(user: User): Promise<void> {
     await signOut(auth);
     throw new NotCuratorError();
   }
-}
-
-export async function signInCuratorWithEmail(email: string, password: string): Promise<User> {
-  const credential = await signInWithEmailAndPassword(auth, email.trim(), password);
-  try {
-    await assertCurator(credential.user);
-  } catch (error) {
-    if (error instanceof NotCuratorError) throw error;
-    await signOut(auth).catch(() => undefined);
-    throw error;
-  }
-  return credential.user;
 }
 
 export async function signInCuratorWithGoogle(): Promise<User> {
