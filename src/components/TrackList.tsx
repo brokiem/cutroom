@@ -28,7 +28,7 @@ interface TrackListProps {
   onSignIn: () => void;
 }
 
-const SKELETON_ROWS = [0, 1, 2, 3, 4];
+const SKELETON_ROWS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 export function TrackList({
   status,
@@ -71,7 +71,7 @@ export function TrackList({
     : 'lg:grid-cols-[124px_minmax(0,1fr)_136px_58px_72px]';
 
   return (
-    <section className="scroll-mt-24" id="library" aria-labelledby="library-heading">
+    <section className="flex min-h-0 flex-1 flex-col overflow-hidden" id="library" aria-labelledby="library-heading">
       <h2 id="library-heading" className="sr-only">
         Music library
       </h2>
@@ -112,35 +112,48 @@ export function TrackList({
         {contentKey === 'loading' && (
           <motion.div
             key="loading"
-            className="overflow-hidden rounded-xl border border-hairline bg-ink-soft px-2 py-3 sm:px-3"
+            className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-hairline bg-ink-soft p-2"
             role="status"
             aria-label="Loading tracks"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1, transition: ENTER_BASE }}
             exit={{ opacity: 0, transition: EXIT_FAST }}
           >
-            {SKELETON_ROWS.map((row) => (
-              <div
-                className="grid grid-cols-[92px_minmax(0,1fr)] items-center gap-4 px-2.5 py-2.5 sm:grid-cols-[108px_minmax(0,1fr)] lg:grid-cols-[124px_minmax(0,1fr)_136px_58px_72px]"
-                key={row}
-                aria-hidden="true"
-              >
-                <span className="skeleton-pulse block aspect-video w-full rounded-md bg-panel-raised animate-skeleton" />
-                <span className="flex flex-col gap-2">
-                  <span
-                    className="skeleton-pulse block h-3.5 rounded bg-panel-raised animate-skeleton"
-                    style={{ width: `${52 + ((row * 13) % 30)}%` }}
-                  />
-                  <span
-                    className="skeleton-pulse block h-2.5 rounded bg-panel-raised animate-skeleton"
-                    style={{ width: `${24 + ((row * 9) % 18)}%` }}
-                  />
-                </span>
-                <span className="skeleton-pulse hidden h-6 w-20 rounded-md bg-panel-raised animate-skeleton lg:block" />
-                <span className="skeleton-pulse hidden h-3 w-8 rounded bg-panel-raised animate-skeleton lg:block" />
-                <span className="skeleton-pulse hidden h-3 w-8 rounded bg-panel-raised animate-skeleton lg:block" />
-              </div>
-            ))}
+            <div
+              className={`hidden shrink-0 items-center gap-x-4 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-soft lg:grid ${headCols}`}
+              aria-hidden="true"
+            >
+              <span />
+              <span>Track</span>
+              <span>Type</span>
+              <span>BPM</span>
+              <span>Key</span>
+              {isAdmin && <span />}
+            </div>
+            <div className="min-h-0 flex-1 overflow-hidden">
+              {SKELETON_ROWS.map((row) => (
+                <div
+                  className="grid grid-cols-[92px_minmax(0,1fr)] items-center gap-x-3 px-2.5 py-2.5 sm:grid-cols-[108px_minmax(0,1fr)] sm:gap-x-4 lg:grid-cols-[124px_minmax(0,1fr)_136px_58px_72px] lg:px-3.5"
+                  key={row}
+                  aria-hidden="true"
+                >
+                  <span className="skeleton-pulse block aspect-video w-full rounded-md bg-panel-raised animate-skeleton" />
+                  <span className="flex flex-col gap-2">
+                    <span
+                      className="skeleton-pulse block h-3.5 rounded bg-panel-raised animate-skeleton"
+                      style={{ width: `${52 + ((row * 13) % 30)}%` }}
+                    />
+                    <span
+                      className="skeleton-pulse block h-2.5 rounded bg-panel-raised animate-skeleton"
+                      style={{ width: `${24 + ((row * 9) % 18)}%` }}
+                    />
+                  </span>
+                  <span className="skeleton-pulse hidden h-6 w-20 rounded-md bg-panel-raised animate-skeleton lg:block" />
+                  <span className="skeleton-pulse hidden h-3 w-8 rounded bg-panel-raised animate-skeleton lg:block" />
+                  <span className="skeleton-pulse hidden h-3 w-8 rounded bg-panel-raised animate-skeleton lg:block" />
+                </div>
+              ))}
+            </div>
           </motion.div>
         )}
 
@@ -207,13 +220,13 @@ export function TrackList({
         {contentKey === 'list' && (
           <motion.div
             key="list"
-            className="overflow-hidden rounded-xl border border-hairline bg-ink-soft p-2"
+            className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-hairline bg-ink-soft p-2"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0, transition: ENTER_BASE }}
             exit={{ opacity: 0, y: -6, transition: EXIT_FAST }}
           >
             <div
-              className={`hidden items-center gap-x-4 px-3.5 pb-2 pt-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-soft lg:grid ${headCols}`}
+              className={`hidden shrink-0 items-center gap-x-4 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-soft lg:grid ${headCols}`}
               aria-hidden="true"
             >
               <span />
@@ -224,40 +237,42 @@ export function TrackList({
               {isAdmin && <span />}
             </div>
 
-            <AnimatePresence initial={false} mode="wait">
-              <motion.ul
-                key={activeType}
-                className="m-0 flex list-none flex-col gap-0.5 p-0"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                  transition: { duration: 0.34, ease: EASE_ENTER },
-                }}
-                exit={{
-                  opacity: 0,
-                  y: -6,
-                  transition: { duration: 0.16, ease: EASE_EXIT },
-                }}
-                aria-label="Tracks"
-              >
-                {visibleTracks.map((track, index) => (
-                  <TrackRow
-                    key={track.id}
-                    track={track}
-                    index={index}
-                    query={query}
-                    isAdmin={isAdmin}
-                    isCurrent={currentTrackId === track.id}
-                    isPlaying={isPlaying && currentTrackId === track.id}
-                    isLoading={isLoading && currentTrackId === track.id}
-                    onPlay={onPlay}
-                    onEdit={onEdit}
-                    onDelete={onDelete}
-                  />
-                ))}
-              </motion.ul>
-            </AnimatePresence>
+            <div className="track-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain pr-0.5">
+              <AnimatePresence initial={false} mode="wait">
+                <motion.ul
+                  key={activeType}
+                  className="m-0 flex list-none flex-col gap-0.5 p-0"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.34, ease: EASE_ENTER },
+                  }}
+                  exit={{
+                    opacity: 0,
+                    y: -6,
+                    transition: { duration: 0.16, ease: EASE_EXIT },
+                  }}
+                  aria-label="Tracks"
+                >
+                  {visibleTracks.map((track, index) => (
+                    <TrackRow
+                      key={track.id}
+                      track={track}
+                      index={index}
+                      query={query}
+                      isAdmin={isAdmin}
+                      isCurrent={currentTrackId === track.id}
+                      isPlaying={isPlaying && currentTrackId === track.id}
+                      isLoading={isLoading && currentTrackId === track.id}
+                      onPlay={onPlay}
+                      onEdit={onEdit}
+                      onDelete={onDelete}
+                    />
+                  ))}
+                </motion.ul>
+              </AnimatePresence>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

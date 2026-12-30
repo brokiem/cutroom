@@ -329,8 +329,8 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div
-        className={`relative flex min-h-dvh flex-col bg-ink text-paper transition-[padding-bottom] duration-300 ease-out ${
-          currentTrack ? 'pb-20' : 'pb-0'
+        className={`relative flex h-dvh flex-col overflow-hidden bg-ink text-paper transition-[padding-bottom] duration-300 ease-out ${
+          currentTrack ? 'pb-16' : 'pb-0'
         }`}
         id="top"
       >
@@ -344,7 +344,7 @@ export default function App() {
           onSignOut={handleSignOut}
         />
 
-        <main className="mx-auto w-full max-w-[1120px] flex-1 px-4 sm:px-6">
+        <main className="mx-auto flex min-h-0 w-full max-w-[1120px] flex-1 flex-col overflow-hidden px-4 sm:px-6">
           <Hero
             loading={loading}
             trackCount={tracks.length}
@@ -376,11 +376,11 @@ export default function App() {
             onSignIn={openSignIn}
           />
 
-          <footer className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-hairline px-1 py-7 text-xs text-muted-soft">
+          <footer className="flex shrink-0 flex-wrap items-center justify-between gap-2 px-1 py-4 text-xs text-muted-soft sm:py-5">
             <span className="font-display text-sm font-bold tracking-[-0.03em] text-paper-dim">
               cutroom
             </span>
-            <span>Built for the cut. Playback and covers are served by YouTube.</span>
+            <span>Playback and covers served by YouTube.</span>
           </footer>
         </main>
 

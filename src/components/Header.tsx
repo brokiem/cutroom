@@ -1,6 +1,6 @@
-import { useState, type RefObject } from 'react';
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
-import { LockKeyhole, LogOut, Search, X } from 'lucide-react';
+import { type RefObject } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { LoaderCircle, LockKeyhole, LogOut, Search, X } from 'lucide-react';
 import { Logo } from './Logo';
 import { initialsFromEmail } from '../lib/format';
 import { ENTER_BASE, ENTER_FAST, EXIT_FAST, MOVE_INDICATOR } from '../lib/motion';
@@ -24,19 +24,8 @@ export function Header({
   onSignIn,
   onSignOut,
 }: HeaderProps) {
-  const { scrollY } = useScroll();
-  const [scrolled, setScrolled] = useState(false);
-
-  useMotionValueEvent(scrollY, 'change', (latest) => {
-    setScrolled(latest > 12);
-  });
-
   return (
-    <header
-      className={`sticky top-0 z-40 border-b bg-ink transition-colors duration-200 ${
-        scrolled ? 'border-hairline' : 'border-transparent'
-      }`}
-    >
+    <header className="sticky top-0 z-40 shrink-0 border-b border-hairline bg-ink">
       <div className="mx-auto flex max-w-[1120px] flex-wrap items-center gap-x-4 gap-y-2.5 px-4 py-3 md:grid md:h-[72px] md:grid-cols-[1fr_minmax(300px,460px)_1fr] md:gap-6 md:px-6 md:py-0">
         <div className="order-1">
           <Logo />
@@ -112,7 +101,19 @@ export function Header({
 
         <div className="order-2 ml-auto flex min-w-0 justify-end md:order-3 md:ml-0 md:justify-self-end">
           <AnimatePresence initial={false} mode="wait">
-            {curatorEmail ? (
+            {!authReady ? (
+              <motion.div
+                key="auth-loading"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-panel text-muted"
+                role="status"
+                aria-label="Checking session"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1, transition: ENTER_FAST }}
+                exit={{ opacity: 0, transition: EXIT_FAST }}
+              >
+                <LoaderCircle size={15} strokeWidth={2.2} className="animate-spin" aria-hidden="true" />
+              </motion.div>
+            ) : curatorEmail ? (
               <motion.div
                 key="account"
                 className="flex h-10 max-w-[260px] items-center gap-2.5 rounded-lg border border-hairline bg-panel py-1 pl-1.5 pr-1 sm:max-w-[300px]"
@@ -149,9 +150,8 @@ export function Header({
               <motion.button
                 key="signin"
                 type="button"
-                className="inline-flex h-9 cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg border border-hairline-strong bg-panel px-3.5 text-[13.5px] font-semibold text-paper transition-colors hover:border-paper hover:bg-paper hover:text-ink disabled:cursor-default disabled:opacity-50"
+                className="inline-flex h-9 cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg border border-hairline-strong bg-panel px-3.5 text-[13.5px] font-semibold text-paper transition-colors hover:border-paper hover:bg-paper hover:text-ink"
                 onClick={onSignIn}
-                disabled={!authReady}
                 whileTap={{ scale: 0.96 }}
                 initial={{ opacity: 0, x: 8 }}
                 animate={{ opacity: 1, x: 0, transition: ENTER_BASE }}
