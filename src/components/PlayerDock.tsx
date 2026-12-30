@@ -294,9 +294,9 @@ export function PlayerDock({
     <motion.aside
       className="fixed inset-x-0 bottom-0 z-50 border-t border-hairline bg-ink-soft pb-[env(safe-area-inset-bottom)]"
       aria-label="Now playing"
-      initial={{ y: '100%' }}
+      initial={{ y: '110%' }}
       animate={{ y: 0, transition: ENTER_PANEL }}
-      exit={{ y: '100%', transition: EXIT_BASE }}
+      exit={{ y: '110%', transition: EXIT_BASE }}
     >
       <div className="mx-auto flex h-16 max-w-[1120px] items-center gap-3 px-4 sm:gap-4 sm:px-6">
         <div className="player-video relative aspect-video w-[72px] shrink-0 overflow-hidden rounded-md bg-black sm:w-[88px]">

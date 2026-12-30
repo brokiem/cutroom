@@ -34,7 +34,7 @@ export function Hero({
 
   return (
     <section
-      className="flex shrink-0 flex-wrap items-end justify-between gap-4 py-4 sm:py-5"
+      className="flex min-h-[92px] shrink-0 flex-wrap items-center justify-between gap-4 py-4 sm:min-h-[104px] sm:py-5"
       aria-labelledby="hero-title"
     >
       <div className="flex min-w-0 flex-col gap-1.5">

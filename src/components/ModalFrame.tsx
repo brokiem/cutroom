@@ -57,9 +57,9 @@ export function ModalFrame({
             aria-labelledby={labelledBy}
             aria-describedby={describedBy}
             tabIndex={-1}
-            initial={{ opacity: 0, y: 16, scale: 0.985 }}
+            initial={{ opacity: 0, y: 28, scale: 0.93 }}
             animate={{ opacity: 1, y: 0, scale: 1, transition: ENTER_PANEL }}
-            exit={{ opacity: 0, y: 10, scale: 0.985, transition: EXIT_BASE }}
+            exit={{ opacity: 0, y: 14, scale: 0.95, transition: EXIT_BASE }}
           >
             <button
               type="button"

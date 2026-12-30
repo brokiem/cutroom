@@ -99,71 +99,80 @@ export function Header({
           </AnimatePresence>
         </div>
 
-        <div className="order-2 ml-auto flex min-w-0 justify-end md:order-3 md:ml-0 md:justify-self-end">
-          <AnimatePresence initial={false} mode="wait">
-            {!authReady ? (
-              <motion.div
-                key="auth-loading"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-panel text-muted"
-                role="status"
-                aria-label="Checking session"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1, transition: ENTER_FAST }}
-                exit={{ opacity: 0, transition: EXIT_FAST }}
-              >
-                <LoaderCircle size={15} strokeWidth={2.2} className="animate-spin" aria-hidden="true" />
-              </motion.div>
-            ) : curatorEmail ? (
-              <motion.div
-                key="account"
-                className="flex h-10 max-w-[260px] items-center gap-2.5 rounded-lg border border-hairline bg-panel py-1 pl-1.5 pr-1 sm:max-w-[300px]"
-                initial={{ opacity: 0, x: 10 }}
-                animate={{ opacity: 1, x: 0, transition: MOVE_INDICATOR }}
-                exit={{ opacity: 0, x: 10, transition: EXIT_FAST }}
-              >
-                <span
-                  className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-accent font-display text-[11px] font-bold text-[#061124]"
-                  aria-hidden="true"
+        <div className="order-2 ml-auto flex h-10 min-w-0 items-center justify-end md:order-3 md:ml-0 md:justify-self-end">
+          <motion.div
+            layout
+            transition={MOVE_INDICATOR}
+            className="inline-flex h-10 items-center overflow-hidden rounded-lg border border-hairline-strong bg-panel will-change-transform"
+          >
+            <AnimatePresence initial={false} mode="popLayout">
+              {!authReady ? (
+                <motion.div
+                  key="auth-loading"
+                  layout="position"
+                  className="inline-flex h-10 w-10 items-center justify-center text-muted"
+                  role="status"
+                  aria-label="Checking session"
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1, transition: ENTER_FAST }}
+                  exit={{ opacity: 0, scale: 0.8, transition: EXIT_FAST }}
                 >
-                  {initialsFromEmail(curatorEmail)}
-                </span>
-                <span className="flex min-w-0 flex-col leading-tight">
-                  <span className="text-[11px] font-semibold text-paper">Curator</span>
+                  <LoaderCircle size={15} strokeWidth={2.2} className="animate-spin" aria-hidden="true" />
+                </motion.div>
+              ) : curatorEmail ? (
+                <motion.div
+                  key="account"
+                  layout="position"
+                  className="flex h-10 max-w-[260px] items-center gap-2.5 py-1 pl-1.5 pr-1 sm:max-w-[300px]"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1, transition: ENTER_BASE }}
+                  exit={{ opacity: 0, transition: EXIT_FAST }}
+                >
                   <span
-                    className="max-w-[100px] truncate font-mono text-[10px] text-muted sm:max-w-[160px]"
-                    title={curatorEmail}
+                    className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-accent font-display text-[11px] font-bold text-[#061124]"
+                    aria-hidden="true"
                   >
-                    {curatorEmail}
+                    {initialsFromEmail(curatorEmail)}
                   </span>
-                </span>
-                <button
+                  <span className="flex min-w-0 flex-col leading-tight">
+                    <span className="text-[11px] font-semibold text-paper">Curator</span>
+                    <span
+                      className="max-w-[100px] truncate font-mono text-[10px] text-muted sm:max-w-[160px]"
+                      title={curatorEmail}
+                    >
+                      {curatorEmail}
+                    </span>
+                  </span>
+                  <button
+                    type="button"
+                    className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted transition-colors hover:bg-accent/15 hover:text-accent-soft"
+                    onClick={onSignOut}
+                    aria-label="Sign out of curator mode"
+                    title="Sign out"
+                  >
+                    <LogOut size={15} strokeWidth={2} aria-hidden="true" />
+                  </button>
+                </motion.div>
+              ) : (
+                <motion.button
+                  key="signin"
+                  layout="position"
                   type="button"
-                  className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted transition-colors hover:bg-accent/15 hover:text-accent-soft"
-                  onClick={onSignOut}
-                  aria-label="Sign out of curator mode"
-                  title="Sign out"
+                  className="inline-flex h-10 cursor-pointer items-center gap-2 whitespace-nowrap border-0 bg-transparent px-3.5 text-[13.5px] font-semibold text-paper transition-colors hover:bg-paper hover:text-ink"
+                  onClick={onSignIn}
+                  whileTap={{ scale: 0.96 }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1, transition: ENTER_BASE }}
+                  exit={{ opacity: 0, transition: EXIT_FAST }}
+                  aria-label="Curator sign in"
                 >
-                  <LogOut size={15} strokeWidth={2} aria-hidden="true" />
-                </button>
-              </motion.div>
-            ) : (
-              <motion.button
-                key="signin"
-                type="button"
-                className="inline-flex h-9 cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg border border-hairline-strong bg-panel px-3.5 text-[13.5px] font-semibold text-paper transition-colors hover:border-paper hover:bg-paper hover:text-ink"
-                onClick={onSignIn}
-                whileTap={{ scale: 0.96 }}
-                initial={{ opacity: 0, x: 8 }}
-                animate={{ opacity: 1, x: 0, transition: ENTER_BASE }}
-                exit={{ opacity: 0, x: 8, transition: EXIT_FAST }}
-                aria-label="Curator sign in"
-              >
-                <LockKeyhole size={14} strokeWidth={2.2} aria-hidden="true" />
-                <span className="hidden sm:inline">Curator sign in</span>
-                <span className="sm:hidden">Sign in</span>
-              </motion.button>
-            )}
-          </AnimatePresence>
+                  <LockKeyhole size={14} strokeWidth={2.2} aria-hidden="true" />
+                  <span className="hidden sm:inline">Curator sign in</span>
+                  <span className="sm:hidden">Sign in</span>
+                </motion.button>
+              )}
+            </AnimatePresence>
+          </motion.div>
         </div>
       </div>
     </header>

@@ -1,60 +1,63 @@
 import type { Transition } from 'motion/react';
 
 /**
- * Cutroom Motion-Language Spec (Calm-Sharp / After Effects Graph-Editor)
- *
- * Personality: precise, trustworthy, deliberate (0% overshoot).
- * Base timing unit: 0.28s.
- *
- * - Enter: cubic-bezier(0.16, 1, 0.3, 1) — easeOutExpo (~85% decel influence)
- * - Exit:  cubic-bezier(0.5, 0, 0.75, 0) — easeInQuart (crisp pull-away)
- * - Move:  cubic-bezier(0.76, 0, 0.24, 1) — easeInOutQuart (punchy reposition)
+ * Cutroom Motion System — tactile, snappy, After Effects–inspired physics.
+ * Combines fast launches, subtle overshoot springs, and brisk whip exits.
  */
 export const EASE_ENTER = [0.16, 1, 0.3, 1] as const;
-export const EASE_EXIT = [0.5, 0, 0.75, 0] as const;
-export const EASE_MOVE = [0.76, 0, 0.24, 1] as const;
+export const EASE_SNAP = [0.22, 1.35, 0.36, 1] as const;
+export const EASE_EXIT = [0.55, 0, 0.85, 0.2] as const;
 
-export const MICRO_TRANSITION: Transition = {
-  duration: 0.14,
-  ease: EASE_ENTER,
+/** Magnetic, snappy spring for pills, toggles, and active indicators. */
+export const SPRING_PILL: Transition = {
+  type: 'spring',
+  stiffness: 520,
+  damping: 28,
+  mass: 0.7,
+};
+
+/** Weighted spring with crisp settle for panels, modals, and the player dock. */
+export const SPRING_SURFACE: Transition = {
+  type: 'spring',
+  stiffness: 380,
+  damping: 26,
+  mass: 0.85,
+};
+
+/** Energetic spring for cascading track rows. */
+export const SPRING_ROW: Transition = {
+  type: 'spring',
+  stiffness: 460,
+  damping: 30,
+  mass: 0.75,
 };
 
 export const ENTER_FAST: Transition = {
-  duration: 0.22,
-  ease: EASE_ENTER,
+  duration: 0.18,
+  ease: EASE_SNAP,
 };
 
 export const ENTER_BASE: Transition = {
-  duration: 0.34,
+  duration: 0.28,
   ease: EASE_ENTER,
 };
 
-export const ENTER_PANEL: Transition = {
-  duration: 0.4,
-  ease: EASE_ENTER,
-};
+export const ENTER_PANEL: Transition = SPRING_SURFACE;
 
 export const EXIT_FAST: Transition = {
-  duration: 0.16,
+  duration: 0.13,
   ease: EASE_EXIT,
 };
 
 export const EXIT_BASE: Transition = {
-  duration: 0.22,
+  duration: 0.18,
   ease: EASE_EXIT,
 };
 
-export const MOVE_PILL: Transition = {
-  duration: 0.3,
-  ease: EASE_MOVE,
-};
+export const MOVE_PILL: Transition = SPRING_PILL;
+export const MOVE_INDICATOR: Transition = SPRING_PILL;
 
-export const MOVE_INDICATOR: Transition = {
-  duration: 0.32,
-  ease: EASE_MOVE,
-};
-
-/** 40ms top-to-bottom cascade capped at 320ms so large lists stay decisive. */
-export function staggerDelay(index: number, step = 0.04, maxTotal = 0.32): number {
+/** Tight 35ms cascade capped so lists snap in with rhythm. */
+export function staggerDelay(index: number, step = 0.035, maxTotal = 0.28): number {
   return Math.min(index * step, maxTotal);
 }

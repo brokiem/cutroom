@@ -4,7 +4,7 @@ import { LoaderCircle, Pause, Pencil, Play, Trash2 } from 'lucide-react';
 import { CoverArt } from './CoverArt';
 import { Highlight } from './Highlight';
 import { typeColor } from '../lib/format';
-import { EASE_ENTER, ENTER_FAST, EXIT_FAST, MOVE_INDICATOR, staggerDelay } from '../lib/motion';
+import { ENTER_FAST, EXIT_FAST, SPRING_PILL, SPRING_ROW, staggerDelay } from '../lib/motion';
 import type { Track } from '../types';
 
 interface TrackRowProps {
@@ -54,22 +54,23 @@ export function TrackRow({
       className={`relative isolate grid items-center gap-x-3 rounded-lg px-2.5 py-2.5 transition-colors duration-150 sm:gap-x-4 lg:px-3.5 ${gridCols} ${
         isCurrent ? 'hover:bg-transparent' : 'hover:bg-panel'
       }`}
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 16, scale: 0.98 }}
       animate={{
         opacity: 1,
         y: 0,
+        scale: 1,
         transition: {
-          duration: 0.34,
-          ease: EASE_ENTER,
+          ...SPRING_ROW,
           delay: staggerDelay(index),
         },
       }}
+      whileHover={{ x: 2 }}
     >
       {isCurrent && (
         <motion.span
           layoutId="current-track-bg"
           className="pointer-events-none absolute inset-0 -z-10 rounded-lg border border-accent/35 bg-accent/10 will-change-transform"
-          transition={MOVE_INDICATOR}
+          transition={SPRING_PILL}
           aria-hidden="true"
         />
       )}
@@ -80,7 +81,7 @@ export function TrackRow({
         onClick={() => onPlay(track)}
         aria-label={playLabel}
         aria-pressed={isCurrent && isPlaying}
-        whileTap={{ scale: 0.96 }}
+        whileTap={{ scale: 0.92 }}
       >
         <CoverArt
           youtubeId={track.youtubeId}

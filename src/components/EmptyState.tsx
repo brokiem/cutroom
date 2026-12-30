@@ -26,10 +26,10 @@ export function EmptyState({
   if (mode === 'library') {
     return (
       <motion.div
-        className="flex flex-col items-center rounded-xl border border-hairline bg-ink-soft px-6 py-14 text-center sm:py-16"
-        initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0, transition: ENTER_BASE }}
-        exit={reduceMotion ? undefined : { opacity: 0, y: -6, transition: EXIT_FAST }}
+        className="flex flex-col items-center px-6 py-10 text-center"
+        initial={reduceMotion ? false : { opacity: 0 }}
+        animate={{ opacity: 1, transition: ENTER_BASE }}
+        exit={reduceMotion ? undefined : { opacity: 0, transition: EXIT_FAST }}
       >
         <div
           className="mb-4 grid h-14 w-14 place-items-center rounded-xl border border-hairline-strong bg-panel text-paper-dim"
@@ -85,10 +85,10 @@ export function EmptyState({
 
   return (
     <motion.div
-      className="flex flex-col items-center rounded-xl border border-hairline bg-ink-soft px-6 py-14 text-center sm:py-16"
-      initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0, transition: ENTER_BASE }}
-      exit={reduceMotion ? undefined : { opacity: 0, y: -6, transition: EXIT_FAST }}
+      className="flex flex-col items-center px-6 py-10 text-center"
+      initial={reduceMotion ? false : { opacity: 0 }}
+      animate={{ opacity: 1, transition: ENTER_BASE }}
+      exit={reduceMotion ? undefined : { opacity: 0, transition: EXIT_FAST }}
     >
       <div
         className="mb-4 grid h-14 w-14 place-items-center rounded-xl border border-hairline-strong bg-panel text-paper-dim"
