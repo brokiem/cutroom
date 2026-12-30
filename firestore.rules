@@ -1,0 +1,62 @@
+rules_version = '2';
+
+// Cutroom is public to browse and private to curate.
+//
+// - Anyone (signed in or not) can read the track list.
+// - Only accounts whose UID is listed in the `admins` collection can create,
+//   edit or delete tracks. Client code can never add itself to `admins`.
+// - Each curator can read only their own admin document to learn that they
+//   have access. The list of admins is never exposed to clients.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isCurator() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    match /tracks/{trackId} {
+      allow read: if true;
+
+      allow create: if isCurator()
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 160
+        && request.resource.data.artist is string
+        && request.resource.data.artist.size() <= 120
+        && request.resource.data.type is string
+        && request.resource.data.type.size() > 0
+        && request.resource.data.type.size() <= 40
+        && request.resource.data.youtubeId is string
+        && request.resource.data.youtubeId.size() == 11
+        && request.resource.data.customThumbnail is string
+        && request.resource.data.customThumbnail.size() <= 750000;
+
+      allow update: if isCurator()
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.youtubeId == resource.data.youtubeId
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 160
+        && request.resource.data.artist is string
+        && request.resource.data.artist.size() <= 120
+        && request.resource.data.type is string
+        && request.resource.data.type.size() > 0
+        && request.resource.data.type.size() <= 40
+        && request.resource.data.customThumbnail is string
+        && request.resource.data.customThumbnail.size() <= 750000;
+
+      allow delete: if isCurator();
+    }
+
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

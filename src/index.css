@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0c0c0d;
+  --color-ink-soft: #121214;
+  --color-panel: #17171a;
+  --color-panel-raised: #1d1d21;
+  --color-paper: #f4f0e6;
+  --color-paper-dim: #c9c4b8;
+  --color-muted: #98948b;
+  --color-muted-soft: #7c7972;
+  --color-muted-faint: #5e5c56;
+  --color-accent: #3b82f6;
+  --color-accent-soft: #93c5fd;
+  --color-accent-hover: #60a5fa;
+  --color-mint: #7dd3a8;
+  --color-danger: #ff6b5a;
+  --color-hairline: rgba(244, 240, 230, 0.09);
+  --color-hairline-strong: rgba(244, 240, 230, 0.16);
+
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", "Manrope Variable", system-ui, sans-serif;
+  --font-sans: "Manrope Variable", "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --animate-eq: eqBar 0.8s ease-in-out infinite alternate;
+  --animate-skeleton: skeletonPulse 1.5s ease-in-out infinite;
+}
+
+:root {
+  --dock-offset: 24px;
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    overflow-x: clip;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #061124;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Browser-only pseudo-element resets that Tailwind utilities cannot express */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  display: none;
+}
+
+/* Responsive YouTube IFrame inside the player dock */
+.player-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Range input track & thumb pseudo-elements */
+.player-range {
+  -webkit-appearance: none;
+  appearance: none;
+  --progress: 0%;
+}
+
+.player-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    var(--color-accent) var(--progress),
+    rgba(244, 240, 230, 0.14) var(--progress)
+  );
+}
+
+.player-range::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(244, 240, 230, 0.14);
+}
+
+.player-range::-moz-range-progress {
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--color-accent);
+}
+
+.player-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--color-paper);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.player-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--color-paper);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.player-range:hover::-webkit-slider-thumb,
+.player-range:focus-visible::-webkit-slider-thumb,
+.player-range:hover::-moz-range-thumb,
+.player-range:focus-visible::-moz-range-thumb {
+  opacity: 1;
+}
+
+/* Keyframes */
+@keyframes eqBar {
+  from {
+    transform: scaleY(0.28);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes skeletonPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.eq-bar-1 {
+  animation-delay: -0.2s;
+}
+.eq-bar-2 {
+  animation-delay: -0.45s;
+}
+.eq-bar-3 {
+  animation-delay: -0.1s;
+}
+
+/* Touch devices without hover */
+@media (hover: none) {
+  .track-cover-button .cover-shade {
+    opacity: 0.5;
+  }
+  .track-cover-button .cover-play {
+    opacity: 0.95;
+    transform: scale(0.86);
+  }
+  .player-range::-webkit-slider-thumb,
+  .player-range::-moz-range-thumb {
+    opacity: 1;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .eq-bar,
+  .skeleton-pulse {
+    animation: none !important;
+  }
+}

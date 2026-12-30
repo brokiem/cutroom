@@ -1,0 +1,44 @@
+{
+  "name": "cutroom",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "homepage": "https://brokiem.github.io/cutroom/",
+  "description": "A public-to-browse, curator-only-to-edit music library for video editors. Runs entirely in the browser on GitHub Pages + Firebase.",
+  "scripts": {
+    "dev": "concurrently -k -n EMULATORS,APP -c magenta,cyan \"npm:dev:emulators\" \"npm:dev:app\"",
+    "dev:emulators": "firebase emulators:start --only auth,firestore --project demo-cutroom",
+    "dev:app": "wait-on tcp:127.0.0.1:8080 tcp:127.0.0.1:9099 && npm run seed:if-empty && vite",
+    "seed": "tsx scripts/seed.ts",
+    "seed:if-empty": "tsx scripts/seed.ts --if-empty",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit --pretty false",
+    "deploy:rules": "firebase deploy --only firestore:rules,firestore:indexes"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.2",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "firebase": "^13.5.1",
+    "lucide-react": "^1.97.0",
+    "motion": "^15.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "concurrently": "^10.1.0",
+    "firebase-admin": "^14.7.0",
+    "firebase-tools": "^16.0.1",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.18",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6",
+    "wait-on": "^9.5.1"
+  }
+}
